@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran & Konfirmasi - 🌸SYPA STORE🌸</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Gaya tambahan khusus untuk halaman pembayaran */
+        .payment-box {
+            background-color: #e6ffed; 
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .payment-box h2 {
+            color: #28a745; 
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        .payment-box p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        .payment-info {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin-top: 20px;
+        }
+        .payment-info strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: var(--secondary-color);
+        }
+        .whatsapp-link-btn {
+            margin-top: 25px;
+            display: inline-block;
+            background-color: #25d366;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        .whatsapp-link-btn:hover {
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Konfirmasi Pesanan</h1>
+        <a href="index.html" class="back-button">← Halaman Utama</a>
+    </header>
+
+    <main class="container">
+        <section class="payment-box">
+            <h2>🎉 Pesanan Anda Berhasil Dibuat!</h2>
+            <p>Langkah selanjutnya untuk menyelesaikan pesanan Anda:</p>
+            
+            <div class="payment-info">
+                <h3>1. Kirim Detail ke WhatsApp</h3>
+                <p>Kami telah menyiapkan rincian pesanan Anda. Klik tombol di bawah ini SEKARANG untuk mengirimkannya ke admin kami dan menerima instruksi pembayaran.</p>
+                
+                <a href="#" id="whatsapp-link" class="whatsapp-link-btn" target="_blank">
+                    Lanjut ke WhatsApp Admin
+                </a>
+
+                <h3>2. Lakukan Pembayaran</h3>
+                <p>Admin kami akan membalas pesan Anda dengan total harga dan instruksi pembayaran (transfer bank / e-wallet). Diamond akan segera diproses setelah pembayaran terverifikasi.</p>
+                <strong>Admin WhatsApp: +6282125494438</strong>
+            </div>
+
+            <p style="margin-top: 30px; color: #555;">Terima kasih telah berbelanja di 🌸SYPA STORE🌸!</p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 🌸SYPA STORE🌸. Layanan Pelanggan: +6282125494438</p>
+    </footer>
+
+    <script>
+        // Logika untuk mengambil pesan dari Local Storage dan membuat link WhatsApp
+        const whatsappMessage = localStorage.getItem('whatsappOrderMessage');
+        const whatsappLinkElement = document.getElementById('whatsapp-link');
+        const whatsappNumber = "6282125494438";
+
+        if (whatsappMessage && whatsappLinkElement) {
+            // Buat URL WhatsApp dengan pesan yang sudah di-encode
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+            whatsappLinkElement.href = whatsappUrl;
+        } else if (whatsappLinkElement) {
+             // Fallback jika ada masalah, arahkan ke chat biasa
+            const fallbackMessage = encodeURIComponent("Halo SYPA STORE, saya ingin bertanya tentang top up Free Fire.");
+            whatsappLinkElement.href = `https://wa.me/${whatsappNumber}?text=${fallbackMessage}`;
+        }
+    </script>
+</body>
+</html>
